@@ -1,0 +1,50 @@
+---
+layout: default
+---
+<section class="title-band detail"><div class="wrap">
+  <a class="back" href="{{ '/' | relative_url }}">← All guidelines</a>
+  <h1>{{ page.title }}</h1>
+  {% if page.scope %}<p>{{ page.scope }}</p>{% endif %}
+  {% include status-label.html status=page.status %}
+</div></section>
+
+<div class="wrap">
+  {% assign body = content | strip %}
+  {% if body != "" %}<section class="sec prose">{{ content }}</section>{% endif %}
+
+  <section class="sec">
+    <h2>Versions</h2>
+    {% for v in page.versions %}
+    <div class="ver">
+      <div class="hd">
+        <h3>{{ v.version }}</h3>
+        {% include status-label.html status=v.status %}
+        <span class="date">{% if v.status == "available" %}Released{% else %}Expected{% endif %} {{ v.date }}</span>
+      </div>
+      {% if v.status == "available" %}
+        {% if v.links and v.links.size > 0 %}
+        <div class="links">{% for l in v.links %}{% include link.html link=l %}{% endfor %}</div>
+        {% endif %}
+      {% else %}
+        <p>This version is under development. Documents and tools will be linked here on release.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  {% if page.tools and page.tools.size > 0 %}
+  <section class="sec">
+    <h2>Tools</h2>
+    <div class="links">{% for l in page.tools %}{% include link.html link=l %}{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% if page.materials and page.materials.size > 0 %}
+  <section class="sec">
+    <h2>Additional material</h2>
+    <div class="links">{% for l in page.materials %}{% include link.html link=l %}{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  <section class="sec last"><a class="pill navy" href="{{ '/' | relative_url }}">← All guidelines</a></section>
+</div>

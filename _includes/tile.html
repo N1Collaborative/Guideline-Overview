@@ -1,0 +1,10 @@
+{% assign g = include.guideline %}
+<a class="tile{% if include.wide %} wide {{ g.tier }}{% endif %}" href="{{ g.url | relative_url }}">
+  <div class="icon">{% if g.icon and g.icon != "" %}<img src="{{ g.icon | relative_url }}" alt="">{% endif %}</div>
+  <h3>{{ g.title }}</h3>
+  <div>{% include status-label.html status=g.status %}</div>
+  <div class="vs">
+    {% for v in g.versions %}{{ v.version }} · {% if v.status == "available" %}released{% else %}expected{% endif %} {{ v.date }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}
+  </div>
+  <span class="more">View versions and links →</span>
+</a>

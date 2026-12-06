@@ -1,0 +1,20 @@
+title: N1C Consensus Guidelines
+description: Guidelines and frameworks for the assessment of variants, genes and diseases across genetic therapy modalities.
+
+# If the site lives at https://<org>.github.io/<repo>/, set baseurl to "/<repo>".
+# With a custom domain (e.g. guidelines.n1collaborative.org), leave it empty.
+baseurl: ""
+
+links:
+  n1c: https://n1collaborative.org/
+  registry: https://generegistry.n1collaborative.org/
+
+# Each file in _guidelines/ becomes its own page, e.g. _guidelines/aso.md -> /aso/
+collections:
+  guidelines:
+    output: true
+    permalink: /:name/
+
+exclude:
+  - README.md
+  - guideline-template.md

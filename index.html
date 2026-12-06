@@ -1,0 +1,22 @@
+---
+layout: default
+title: N1C Consensus Guidelines
+---
+<section class="title-band home"><div class="wrap">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+</div></section>
+
+{% assign all = site.guidelines | sort: "order" %}
+<div class="tiers"><div class="wrap">
+  <p class="lv">Overarching</p>
+  {% for g in all %}{% if g.tier == "overarching" %}{% include tile.html guideline=g wide=true %}{% endif %}{% endfor %}
+
+  <p class="lv">Gene and disease level</p>
+  {% for g in all %}{% if g.tier == "gene-disease" %}{% include tile.html guideline=g wide=true %}{% endif %}{% endfor %}
+
+  <p class="lv">Modalities</p>
+  <div class="grid">
+    {% for g in all %}{% if g.tier == "modality" %}{% include tile.html guideline=g %}{% endif %}{% endfor %}
+  </div>
+</div></div>

@@ -1,0 +1,1 @@
+{% assign l = include.link %}{% if l.url %}<a class="lk" href="{{ l.url }}">{{ l.label }}{% if l.detail %} <small>{{ l.detail }}</small>{% endif %} ↗</a>{% else %}<span class="lk off">{{ l.label }}{% if l.detail %} <small>{{ l.detail }}</small>{% endif %}</span>{% endif %}

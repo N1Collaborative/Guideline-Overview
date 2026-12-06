@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.scope | default: site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header"><div class="wrap">
+    <a href="{{ '/' | relative_url }}" aria-label="Guidelines overview">
+      <img class="logo logo-dark" src="{{ '/assets/img/logo.png' | relative_url }}" alt="N=1 Collaborative">
+      <img class="logo logo-light" src="{{ '/assets/img/logo-white.png' | relative_url }}" alt="N=1 Collaborative">
+    </a>
+    <nav>
+      <a class="pill navy hide-sm" href="{{ site.links.n1c }}">N1C website</a>
+      <a class="pill" href="{{ site.links.registry }}">Gene Registry</a>
+    </nav>
+  </div></header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer class="site-footer"><div class="wrap">
+    <img src="{{ '/assets/img/logo-white.png' | relative_url }}" alt="N=1 Collaborative">
+    <nav>
+      <a href="{{ site.links.n1c }}">N=1 Collaborative</a>
+      <a href="{{ site.links.registry }}">N1C Gene Registry</a>
+    </nav>
+  </div></footer>
+</body>
+</html>
