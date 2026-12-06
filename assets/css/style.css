@@ -2,16 +2,16 @@
    navy #001E4A · red #EF3936 · grey #F7F7F7 · Poppins */
 
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#fff, #08142c);
-  --soft: light-dark(#f7f7f7, #0e1d3b);
-  --ink: light-dark(#303133, #e9edf4);
-  --mute: light-dark(#777, #a4afc2);
-  --nv: light-dark(#001e4a, #e3e9f5);
+  color-scheme: light;   /* always the light N1C look, also on computers set to dark mode */
+  --bg: #fff;
+  --soft: #f7f7f7;
+  --ink: #303133;
+  --mute: #6b6b6b;
+  --nv: #001e4a;         /* N1C navy */
   --navy: #001e4a;
-  --red: #ef3936;
-  --line: light-dark(#e6e6e6, #22355b);
-  --card: light-dark(#fff, #0f2044);
+  --red: #ef3936;        /* N1C red */
+  --line: #e6e6e6;
+  --card: #fff;
 }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Poppins, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
@@ -28,28 +28,28 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .st { display: inline-block; font-size: 12.5px; font-weight: 500; padding: 2px 12px; border-radius: 99px; white-space: nowrap; }
 .st.available { background: var(--red); color: #fff; }
 .st.development { color: var(--nv); box-shadow: inset 0 0 0 1.5px currentColor; }
+.title-band .st.development { color: #fff; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 10; background: light-dark(rgba(255,255,255,.97), rgba(8,20,44,.97)); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .site-header nav { display: flex; gap: 10px; }
 .logo { display: block; height: 32px; width: auto; }
 .logo-light { display: none; }
-@media (prefers-color-scheme: dark) { .logo-dark { display: none; } .logo-light { display: block; } }
 @media (max-width: 560px) { .logo { height: 24px; } .hide-sm { display: none; } }
 
 /* Title band */
-.title-band { border-bottom: 1px solid var(--line); padding-top: clamp(40px, 6vw, 76px); padding-bottom: clamp(40px, 6vw, 76px); }
+.title-band { background: var(--navy); color: #fff; padding-top: clamp(40px, 6vw, 76px); padding-bottom: clamp(40px, 6vw, 76px); }
 .title-band.home { text-align: center; }
-.title-band h1 { font-size: clamp(30px, 4vw, 44px); }
+.title-band h1 { font-size: clamp(30px, 4vw, 44px); color: #fff; }
 .title-band.home h1::after { content: ""; display: block; width: 56px; height: 3px; background: var(--red); border-radius: 2px; margin: 18px auto 0; }
-.title-band p { font-size: clamp(16px, 1.7vw, 18px); max-width: 42em; margin: 14px 0 16px; }
+.title-band p { color: #fff; font-size: clamp(16px, 1.7vw, 18px); max-width: 42em; margin: 14px 0 16px; }
 .title-band.home p { margin: 14px auto 0; }
-.title-band .back { color: var(--mute); font-size: 14px; text-decoration: none; display: inline-block; margin-bottom: 14px; }
-.title-band .back:hover { color: var(--red); }
+.title-band .back { color: #fff; opacity: .85; font-size: 14px; text-decoration: none; display: inline-block; margin-bottom: 14px; }
+.title-band .back:hover { opacity: 1; text-decoration: underline; }
 
 /* Landing: levels and tiles */
-.tiers { background: var(--soft); padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(44px, 6vw, 80px); }
+.tiers { background: #fff; padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(44px, 6vw, 80px); }
 .lv { font-size: 14px; font-weight: 600; color: var(--mute); margin: 0 0 12px; }
 .lv:not(:first-child) { margin-top: 36px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
@@ -95,9 +95,9 @@ a.lk:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 .lk.off { border-style: dashed; color: var(--mute); border-color: var(--line); }
 
 /* Footer */
-.site-footer { background: #141618; color: #c6cbd2; font-size: 14px; padding-top: 36px; padding-bottom: 36px; }
+.site-footer { background: var(--navy); color: #fff; font-size: 14px; padding-top: 36px; padding-bottom: 36px; }
 .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .site-footer img { height: 26px; width: auto; }
 .site-footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
-.site-footer nav a { text-decoration: none; padding: 8px 0; }
-.site-footer nav a:hover { color: #fff; }
+.site-footer nav a { text-decoration: none; padding: 8px 0; opacity: .85; }
+.site-footer nav a:hover { opacity: 1; text-decoration: underline; }
