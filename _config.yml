@@ -15,6 +15,14 @@ collections:
     output: true
     permalink: /:name/
 
+# Every guideline file uses the guideline page template
+defaults:
+  - scope:
+      path: ""
+      type: guidelines
+    values:
+      layout: guideline
+
 exclude:
   - README.md
   - guideline-template.md
