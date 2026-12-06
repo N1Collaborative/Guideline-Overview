@@ -3,7 +3,7 @@ description: Guidelines and frameworks for the assessment of variants, genes and
 
 # If the site lives at https://<org>.github.io/<repo>/, set baseurl to "/<repo>".
 # With a custom domain (e.g. guidelines.n1collaborative.org), leave it empty.
-baseurl: ""
+baseurl: "/Guideline-Overview"
 
 links:
   n1c: https://n1collaborative.org/
