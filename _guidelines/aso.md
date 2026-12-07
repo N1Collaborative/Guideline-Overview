@@ -11,7 +11,8 @@ versions:
     status: available
     links:
       - label: Preprint
-        detail: coming soon       # no url yet, so it shows as "coming soon"
+        detail: MedRxiv
+        url: https://www.medrxiv.org/content/10.64898/2026.12.04.26368298v1
   - version: v1.0
     date: May 2025
     status: available
