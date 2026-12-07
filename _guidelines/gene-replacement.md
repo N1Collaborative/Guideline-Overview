@@ -7,7 +7,7 @@ icon: ""
 scope: ""
 versions:
   - version: v1.0
-    date: Winter 2027
+    date: Fall 2027
     status: development
 tools: []
 materials: []
